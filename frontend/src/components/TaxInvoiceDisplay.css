@@ -1,0 +1,225 @@
+.tax-invoice-container {
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.print-button-container {
+    margin-bottom: 20px;
+    text-align: right;
+}
+
+.print-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: #2563eb;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.print-button:hover {
+    background: #1d4ed8;
+}
+
+.tax-invoice-display {
+    background: white;
+    border: 2px solid #000;
+    font-family: Arial, sans-serif;
+    font-size: 12px;
+}
+
+.invoice-header {
+    text-align: center;
+    padding: 15px;
+    border-bottom: 2px solid #000;
+}
+
+.invoice-title {
+    font-size: 22px;
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+.invoice-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+}
+
+.invoice-grid-cell {
+    padding: 10px;
+    border-right: 1px solid #000;
+    border-bottom: 1px solid #000;
+}
+
+.invoice-grid-cell:nth-child(even) {
+    border-right: none;
+}
+
+.cell-label {
+    font-weight: bold;
+    font-size: 11px;
+    margin-bottom: 4px;
+    color: #333;
+}
+
+.cell-value {
+    font-size: 12px;
+}
+
+.party-section {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+}
+
+.party-box {
+    padding: 12px;
+    border-right: 1px solid #000;
+    border-bottom: 1px solid #000;
+}
+
+.party-box:last-child {
+    border-right: none;
+}
+
+.party-title {
+    font-weight: bold;
+    margin-bottom: 8px;
+    font-size: 12px;
+}
+
+.party-details {
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+.items-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.items-table th {
+    background: #f5f5f5;
+    padding: 8px 6px;
+    font-size: 11px;
+    border: 1px solid #000;
+    font-weight: bold;
+    text-align: left;
+}
+
+.items-table td {
+    padding: 8px 6px;
+    border: 1px solid #000;
+    font-size: 11px;
+}
+
+.items-table td.text-right {
+    text-align: right;
+}
+
+.items-table td.text-center {
+    text-align: center;
+}
+
+.tax-summary {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+}
+
+.amount-words {
+    padding: 12px;
+    border-right: 1px solid #000;
+    border-bottom: 1px solid #000;
+}
+
+.tax-breakup {
+    border-bottom: 1px solid #000;
+}
+
+.tax-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    border-bottom: 1px solid #000;
+}
+
+.tax-row:last-child {
+    border-bottom: none;
+}
+
+.tax-cell {
+    padding: 8px;
+    border-right: 1px solid #000;
+    font-size: 11px;
+}
+
+.tax-cell:last-child {
+    border-right: none;
+    text-align: right;
+}
+
+.declaration-section {
+    padding: 12px;
+    border-bottom: 1px solid #000;
+}
+
+.declaration-title {
+    font-weight: bold;
+    margin-bottom: 6px;
+    font-size: 12px;
+}
+
+.declaration-text {
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+.signature-section {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    min-height: 100px;
+}
+
+.signature-box {
+    padding: 12px;
+    border-right: 1px solid #000;
+}
+
+.signature-box:last-child {
+    border-right: none;
+    text-align: right;
+}
+
+.signature-label {
+    font-size: 11px;
+    margin-top: 50px;
+}
+
+.computer-generated {
+    text-align: center;
+    padding: 10px;
+    font-size: 11px;
+    font-style: italic;
+    background: #f9f9f9;
+}
+
+.no-invoice {
+    text-align: center;
+    padding: 40px;
+    color: #666;
+    font-size: 16px;
+}
+
+@media print {
+    .print-button-container {
+        display: none;
+    }
+
+    .tax-invoice-display {
+        border: none;
+    }
+}

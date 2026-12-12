@@ -1,0 +1,193 @@
+/* ============================================
+   GLOBAL THEME SYSTEM
+   Finance Tracker - Coolors Palette
+   ============================================ */
+
+/* ============================================
+   LIGHT THEME (Default)
+   ============================================ */
+:root {
+    /* Brand Colors - Coolors Palette */
+    --color-primary: #22223b;
+    /* Space Indigo */
+    --color-secondary: #4a4e69;
+    /* Dusty Grape */
+    --color-accent: #9a8c98;
+    /* Lilac Ash */
+
+    /* UI Colors */
+    --color-background: #f2e9e4;
+    /* Parchment */
+    --color-surface: #ffffff;
+    /* White */
+    --color-border: #c9ada7;
+    /* Almond Silk */
+    --color-hover: #e6ddd8;
+    /* Lighter Parchment */
+
+    /* Text Colors */
+    --color-text-primary: #22223b;
+    /* Space Indigo */
+    --color-text-secondary: #4a4e69;
+    /* Dusty Grape */
+    --color-text-muted: #9a8c98;
+    /* Lilac Ash */
+    --color-text-inverse: #f2e9e4;
+    /* Parchment (for dark backgrounds) */
+
+    /* Status Colors */
+    --color-success: #4caf50;
+    --color-success-light: #e8f5e9;
+    --color-warning: #ff9800;
+    --color-warning-light: #fff3e0;
+    --color-error: #f44336;
+    --color-error-light: #ffebee;
+    --color-info: #2196f3;
+    --color-info-light: #e3f2fd;
+
+    /* Sidebar Specific */
+    --sidebar-bg: var(--color-primary);
+    --sidebar-text: var(--color-text-inverse);
+    --sidebar-active: var(--color-secondary);
+    --sidebar-hover: rgba(255, 255, 255, 0.1);
+
+    /* Card & Surface */
+    --card-bg: var(--color-surface);
+    --card-border: var(--color-border);
+    --card-shadow: rgba(34, 34, 59, 0.08);
+
+    /* Input & Form */
+    --input-bg: var(--color-surface);
+    --input-border: var(--color-border);
+    --input-focus: var(--color-primary);
+    --input-text: var(--color-text-primary);
+
+    /* Button */
+    --btn-primary-bg: var(--color-primary);
+    --btn-primary-text: var(--color-text-inverse);
+    --btn-primary-hover: var(--color-secondary);
+    --btn-secondary-bg: var(--color-accent);
+    --btn-secondary-text: var(--color-surface);
+
+    /* Transitions */
+    --transition-speed: 0.3s;
+}
+
+/* ============================================
+   DARK THEME
+   ============================================ */
+[data-theme="dark"] {
+    /* Brand Colors - Inverted */
+    --color-primary: #f2e9e4;
+    /* Parchment */
+    --color-secondary: #c9ada7;
+    /* Almond Silk */
+    --color-accent: #9a8c98;
+    /* Lilac Ash */
+
+    /* UI Colors */
+    --color-background: #22223b;
+    /* Space Indigo */
+    --color-surface: #2e2e48;
+    /* Darker variant */
+    --color-border: #4a4e69;
+    /* Dusty Grape */
+    --color-hover: #3a3a58;
+    /* Lighter Space Indigo */
+
+    /* Text Colors */
+    --color-text-primary: #f2e9e4;
+    /* Parchment */
+    --color-text-secondary: #c9ada7;
+    /* Almond Silk */
+    --color-text-muted: #9a8c98;
+    /* Lilac Ash */
+    --color-text-inverse: #22223b;
+    /* Space Indigo (for light backgrounds) */
+
+    /* Status Colors - Adjusted for dark mode */
+    --color-success: #66bb6a;
+    --color-success-light: #1b5e20;
+    --color-warning: #ffa726;
+    --color-warning-light: #e65100;
+    --color-error: #ef5350;
+    --color-error-light: #b71c1c;
+    --color-info: #42a5f5;
+    --color-info-light: #0d47a1;
+
+    /* Sidebar Specific */
+    --sidebar-bg: #1a1a2e;
+    /* Even darker */
+    --sidebar-text: var(--color-text-primary);
+    --sidebar-active: var(--color-secondary);
+    --sidebar-hover: rgba(255, 255, 255, 0.05);
+
+    /* Card & Surface */
+    --card-bg: var(--color-surface);
+    --card-border: var(--color-border);
+    --card-shadow: rgba(0, 0, 0, 0.3);
+
+    /* Input & Form */
+    --input-bg: #3a3a58;
+    --input-border: var(--color-border);
+    --input-focus: var(--color-primary);
+    --input-text: var(--color-text-primary);
+
+    /* Button */
+    --btn-primary-bg: var(--color-primary);
+    --btn-primary-text: var(--color-text-inverse);
+    --btn-primary-hover: var(--color-secondary);
+    --btn-secondary-bg: var(--color-accent);
+    --btn-secondary-text: var(--color-surface);
+}
+
+/* ============================================
+   GLOBAL STYLES
+   ============================================ */
+* {
+    transition: background-color var(--transition-speed) ease,
+        color var(--transition-speed) ease,
+        border-color var(--transition-speed) ease;
+}
+
+body {
+    background-color: var(--color-background);
+    color: var(--color-text-primary);
+}
+
+/* Utility Classes */
+.bg-primary {
+    background-color: var(--color-primary);
+}
+
+.bg-secondary {
+    background-color: var(--color-secondary);
+}
+
+.bg-accent {
+    background-color: var(--color-accent);
+}
+
+.bg-surface {
+    background-color: var(--color-surface);
+}
+
+.text-primary {
+    color: var(--color-text-primary);
+}
+
+.text-secondary {
+    color: var(--color-text-secondary);
+}
+
+.text-muted {
+    color: var(--color-text-muted);
+}
+
+.text-inverse {
+    color: var(--color-text-inverse);
+}
+
+.border-default {
+    border-color: var(--color-border);
+}

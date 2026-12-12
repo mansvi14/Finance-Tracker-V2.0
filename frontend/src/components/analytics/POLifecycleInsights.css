@@ -1,0 +1,42 @@
+/* PO Lifecycle Insights Styles */
+
+.lifecycle-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+    margin-top: 1rem;
+}
+
+.lifecycle-item {
+    padding: 1rem;
+    border-radius: 0.5rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    transition: transform 0.2s ease;
+}
+
+.lifecycle-item:hover {
+    transform: translateX(4px);
+}
+
+.lifecycle-icon {
+    flex-shrink: 0;
+}
+
+.lifecycle-content {
+    flex: 1;
+}
+
+.lifecycle-value {
+    font-size: 1.5rem;
+    font-weight: 700;
+    line-height: 1;
+}
+
+.lifecycle-label {
+    font-size: 0.75rem;
+    color: var(--color-text-secondary);
+    margin-top: 0.25rem;
+    font-weight: 500;
+}
