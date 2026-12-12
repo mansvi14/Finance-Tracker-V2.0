@@ -1,0 +1,11 @@
+**
+!backend/
+backend/**
+!backend/api/
+!backend/models/
+!backend/services/
+!backend/utils/
+!backend/migrations/
+backend/*/**
+!backend/**/*.py
+!backend/requirements.txt

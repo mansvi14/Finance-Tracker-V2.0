@@ -1,5 +1,38 @@
 # Finance-Tracker-V2.0
 
+## Deploy on Render
+
+Use branch `main` for both services. Copy the actual HTTPS origins from the
+Render dashboard. Service names can differ from their public hostnames.
+
+1. Create a Render Postgres database in the backend region. Use a persistent
+   plan for production. A new database starts empty. Startup creates missing
+   tables but does not migrate existing data.
+2. Create a Static Site with root directory `frontend`, build command
+   `npm ci && npm run build`, publish directory `dist` and
+   `NODE_VERSION=22.14.0`. Add a **Rewrite** from `/*` to `/index.html`.
+   Copy the site's public origin for the next step.
+3. Create a **Docker** Web Service with the repository root as its working
+   directory. Use `./Dockerfile`, leave the command override empty and set
+   the health check path to `/health`. The image includes English Tesseract OCR.
+   Set these variables in the backend environment before starting it.
+
+   | Variable | Value |
+   | --- | --- |
+   | `DATABASE_URL` | Internal Postgres connection URL |
+   | `DOCFLOW_JWT_SECRET` | Generate a strong secret once and keep it stable across deploys |
+   | `FRONTEND_URL` | Public HTTPS origin of the static site without a path |
+
+4. Set `VITE_API_URL` on the Static Site to the Web Service's public HTTPS
+   origin. Rebuild the site after changing this value. Only public values belong
+   in Vite variables. The client adds `/api` automatically. Without this
+   variable production requests go to the site's own origin.
+5. Check `/health` on the API, then sign in on the site and refresh a dashboard
+   route. If using a custom domain, update the corresponding origin and redeploy.
+
+Local Vite development defaults to the API on port 8000. No Render variables
+are required locally.
+
 This app turns purchase orders into delivery notes and invoices. Extract the ZIP and open PowerShell in the Finance-Tracker folder containing this README, backend, and frontend.
 
 ## First-time Windows setup

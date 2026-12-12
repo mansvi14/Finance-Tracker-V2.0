@@ -1,7 +1,9 @@
 import axios from 'axios';
 import { logoutUser } from '../utils/auth';
 
-const API_BASE_URL = 'http://127.0.0.1:8000/api';
+const backend = import.meta.env.VITE_API_URL?.trim() ||
+  (import.meta.env.DEV ? 'http://127.0.0.1:8000' : '');
+const API_BASE_URL = backend.replace(/(\/api)*\/*$/, '') + '/api';
 
 // Create Axios instance
 const apiClient = axios.create({
@@ -77,13 +79,6 @@ export const poAPI = {
     const response = await apiClient.put(`/po/${poId}`, data);
     return response.data;
   },
-  recalculate: async (poId, lineItems) => {
-    const response = await apiClient.post(`/recalculate`, {
-      po_id: poId,
-      line_items: lineItems,
-    });
-    return response.data;
-  },
   delete: async (poId) => {
     const response = await apiClient.delete(`/po/${poId}`);
     return response.data;
@@ -117,12 +112,7 @@ export const dnAPI = {
     const response = await apiClient.delete(`/dn/${dnId}`);
     return response.data;
   },
-  exportPDF: async (dnId) => {
-    const response = await apiClient.post(`/export-pdf`, { dn_id: dnId }, {
-      responseType: 'blob',
-    });
-    return response.data;
-  },
+
 };
 
 // Dashboard APIs
@@ -156,7 +146,7 @@ export const ewayBillAPI = {
     return response.data;
   },
   delete: async (ewayBillId) => {
-    const response = await apiClient.delete(`/ewaybill/${ewayBillId}`);
+    const response = await apiClient.delete(`/eway-bill/${ewayBillId}`);
     return response.data;
   },
 };

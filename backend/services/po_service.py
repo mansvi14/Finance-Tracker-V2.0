@@ -54,7 +54,6 @@ def validate_and_fix_gstins(po_data: dict) -> dict:
 
 def save_po_to_db(db: Session, po_data: dict) -> int:
     """Save Purchase Order to database with duplicate detection and update"""
-    print("📦 PARSED PO DATA:", po_data)
     
     # 0️⃣ Validate and fix GSTINs before database insertion
     po_data = validate_and_fix_gstins(po_data)

@@ -54,23 +54,6 @@ export default function DeliveryNotePreview() {
     }
   };
 
-  const handleExportPDF = async () => {
-    try {
-      const blob = await dnAPI.exportPDF(dnId);
-      const url = window.URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = `DN-${dnData?.dn_number || dnId}.pdf`;
-      document.body.appendChild(a);
-      a.click();
-      window.URL.revokeObjectURL(url);
-      document.body.removeChild(a);
-    } catch (err) {
-      alert('Failed to export PDF');
-      console.error(err);
-    }
-  };
-
   if (loading) {
     return (
       <div className="min-h-screen bg-gray-50 flex items-center justify-center">

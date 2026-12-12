@@ -1,8 +1,3 @@
-import axios from "axios";
+import { dnAPI } from "./apiClient";
 
-const API_BASE = "http://127.0.0.1:8000";
-
-export const getDeliveryNote = async (dnId) => {
-  const response = await axios.get(`${API_BASE}/dn/${dnId}`);
-  return response.data;
-};
+export const getDeliveryNote = dnAPI.getById;

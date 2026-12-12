@@ -1,3 +1,5 @@
+import os
+
 from fastapi import Depends, FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
@@ -17,13 +19,22 @@ from backend.utils.dependencies import get_current_user
 app = FastAPI(title="PO → DN Automation")
 
 # ✅ CORS
+frontend_url = os.getenv("FRONTEND_URL", "").strip().rstrip("/")
+if os.getenv("RENDER") and (
+    not frontend_url.startswith("https://")
+    or not os.getenv("DOCFLOW_JWT_SECRET")
+    or not os.getenv("DATABASE_URL")
+):
+    raise RuntimeError("Set HTTPS FRONTEND_URL, DOCFLOW_JWT_SECRET and DATABASE_URL on Render")
+
 app.add_middleware(
     CORSMiddleware,
     allow_origins=[
         "http://localhost:5173",
         "http://localhost:5174",
         "http://127.0.0.1:5173",
-        "http://127.0.0.1:5174"
+        "http://127.0.0.1:5174",
+        *([frontend_url] if frontend_url else []),
     ],
     allow_credentials=True,
     allow_methods=["*"],
@@ -34,6 +45,11 @@ app.add_middleware(
 @app.on_event("startup")
 def on_startup():
     Base.metadata.create_all(bind=engine)
+
+
+@app.get("/health")
+def health():
+    return {"status": "ok"}
 
 # ✅ ROUTERS
 app.include_router(auth_router, prefix="/api/auth", tags=["Auth"])
